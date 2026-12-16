@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. SPLASH SCREEN -->
+  <section id="screen-splash" class="screen active">
+    <div class="splash-content">
+      <img src="assets/images/logo.png" alt="Multi Challenge" class="splash-icon">
+      <h1 class="app-title">Multi Challenge</h1>
+    </div>
+  </section>
+
+  <!-- 2. HOME SCREEN -->
+  <section id="screen-home" class="screen">
+    <header class="top-bar">
+      <button id="btn-profile" class="icon-btn" aria-label="Profile">
+        <span class="profile-avatar">👤</span>
+        <span id="profile-name" class="profile-name">Player</span>
+      </button>
+      <button id="btn-settings" class="icon-btn" aria-label="Settings">⚙️</button>
+    </header>
+
+    <main class="game-grid">
+      <button class="game-card" data-game="keep-your-eye">
+        <img src="assets/images/keep-your-eye.png" alt="Keep Your Eye">
+        <span class="game-name">Keep Your Eye</span>
+      </button>
+      <button class="game-card" data-game="find-it">
+        <img src="assets/images/find-it.png" alt="Find It">
+        <span class="game-name">Find It</span>
+      </button>
+      <button class="game-card" data-game="gk-quiz">
+        <img src="assets/images/gk-quiz.png" alt="GK Quiz">
+        <span class="game-name">GK Quiz</span>
+      </button>
+      <button class="game-card" data-game="math-challenge">
+        <img src="assets/images/math-challenge.png" alt="Math Challenge">
+        <span class="game-name">Math Challenge</span>
+      </button>
+    </main>
+
+    <footer class="home-footer">
+      <button id="btn-high-scores" class="text-btn">High Scores</button>
+    </footer>
+  </section>
+
+  <!-- 3. PLAYER NAME DIALOG -->
+  <div id="dialog-name" class="dialog-overlay hidden">
+    <div class="dialog-box">
+      <h2>Your name</h2>
+      <input id="input-name" type="text" maxlength="20" placeholder="Enter your name">
+      <button id="btn-save-name" class="primary-btn">Save</button>
+      <button id="btn-name-cancel" class="secondary-btn">Cancel</button>
+    </div>
+  </div>
+
+    <!-- 4. GAME SETUP DIALOG -->
+  <div id="dialog-setup" class="dialog-overlay hidden">
+    <div class="dialog-box setup-box">
+      <h2>Game Setup</h2>
+
+      <div id="sec-timer" class="hidden">
+        <p class="setup-label">Timer</p>
+        <div class="option-row" data-group="timer">
+          <button class="option-btn selected" data-value="30">30 sec</button>
+          <button class="option-btn" data-value="60">60 sec</button>
+          <button class="option-btn" data-value="120">120 sec</button>
+          <button class="option-btn" data-value="custom">Custom</button>
+        </div>
+        <input id="input-custom-seconds" type="number" min="5" max="300" placeholder="Seconds (5 to 300)" class="hidden">
+      </div>
+
+           <div id="sec-level">
+        <p class="setup-label">Level</p>
+        <div class="option-row" data-group="level">
+          <button class="option-btn selected" data-value="easy">Easy</button>
+          <button class="option-btn" data-value="medium">Medium</button>
+          <button class="option-btn" data-value="hard">Hard</button>
+          <button class="option-btn" data-value="extreme">Extreme Hard</button>
+        </div>
+      </div>
+
+      <div id="sec-ops" class="hidden">
+        <p class="setup-label">Operations (choose one or more)</p>
+        <div class="option-row" data-group="ops">
+          <button class="option-btn selected" data-value="+">+</button>
+          <button class="option-btn selected" data-value="-">−</button>
+          <button class="option-btn" data-value="*">×</button>
+          <button class="option-btn" data-value="/">÷</button>
+        </div>
+      </div>
+
+      <div id="sec-icons">
+        <p class="setup-label">Icon set</p>
+        <div class="option-row" data-group="icons">
+          <button class="option-btn selected" data-value="emoji">Emoji</button>
+          <button class="option-btn" data-value="animals">Animals</button>
+          <button class="option-btn" data-value="shapes">Shapes</button>
+        </div>
+      </div>
+
+      <div id="sec-answer" class="hidden">
+        <p class="setup-label">Answer mode</p>
+        <div class="option-row" data-group="answer">
+          <button class="option-btn selected" data-value="options">Options</button>
+          <button class="option-btn" data-value="type">Type answer</button>
+        </div>
+      </div>
+
+      <button id="btn-setup-play" class="primary-btn">Play</button>
+      <button id="btn-setup-cancel" class="secondary-btn">Cancel</button>
+    </div>
+  </div>
+
+  <!-- 5. INSTRUCTIONS SCREEN -->
+  <section id="screen-instructions" class="screen">
+    <header class="top-bar">
+      <button id="btn-back-instructions" class="icon-btn" aria-label="Back">←</button>
+      <h2 id="instr-title" class="screen-title">Game</h2>
+    </header>
+    <main class="content">
+      <p id="instr-text" class="instr-text"></p>
+      <button id="btn-start" class="primary-btn">Start</button>
+    </main>
+  </section>
+
+  <!-- 6. GAMEPLAY SCREEN -->
+  <section id="screen-game" class="screen">
+    <header class="top-bar">
+      <button id="btn-pause" class="icon-btn" aria-label="Pause">⏸️</button>
+      <span id="game-score" class="score-text">Score: 0</span>
+      <button id="btn-exit" class="icon-btn" aria-label="Exit">✖️</button>
+    </header>
+    <main id="game-area" class="game-area"></main>
+  </section>
+
+  <!-- 7. PAUSE OVERLAY -->
+  <div id="overlay-pause" class="dialog-overlay hidden">
+    <div class="dialog-box">
+      <h2>Paused</h2>
+      <button id="btn-resume" class="primary-btn">Resume</button>
+      <button id="btn-pause-home" class="secondary-btn">Home</button>
+    </div>
+  </div>
+
+  <!-- 8. RESULTS SCREEN -->
+  <section id="screen-results" class="screen">
+    <main class="content results">
+      <h2>Game Over</h2>
+      <p id="result-score" class="big-score">0</p>
+      <p id="result-best" class="best-text"></p>
+      <button id="btn-play-again" class="primary-btn">Play Again</button>
+      <button id="btn-results-home" class="secondary-btn">Home</button>
+    </main>
+  </section>
+
+  <!-- 9. HIGH SCORES SCREEN -->
+  <section id="screen-high-scores" class="screen">
+    <header class="top-bar">
+      <button id="btn-back-scores" class="icon-btn" aria-label="Back">←</button>
+      <h2 class="screen-title">High Scores</h2>
+    </header>
+    <main id="high-scores-list" class="content"></main>
+  </section>
+
+  <!-- 10. SETTINGS SCREEN -->
+  <section id="screen-settings" class="screen">
+    <header class="top-bar">
+      <button id="btn-back-settings" class="icon-btn" aria-label="Back">←</button>
+      <h2 class="screen-title">Settings</h2>
+    </header>
+    <main class="content">
+      <button id="btn-change-name" class="secondary-btn">Change name</button>
+      <button id="btn-reset-data" class="secondary-btn danger">Reset all data</button>
+    </main>
+  </section>
+
+  <!-- Game files first, then the main script -->
+  <script src="games/keep-your-eye.js"></script>
+<script src="games/find-it.js"></script>
+<script src="games/gk-all.js"></script>
+<script src="games/gk-quiz.js"></script>
+  <script src="games/math-challenge.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
